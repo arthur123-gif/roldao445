@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub da Rataiada 🎮</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #00d4ff;
+            --accent-color: #ffc107;
+            --success-color: #00ff88;
+            --danger-color: #ff4757;
+            --dark-bg: linear-gradient(135deg, #000428 0%, #004e92 30%, #1e3c72 60%, #0a0a0a 100%);
+            --light-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --text-color: #f0f0f0;
+            --shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .light-theme {
+            --primary-color: #4a6ee0;
+            --secondary-color: #00a8ff;
+            --accent-color: #ff9f43;
+            --success-color: #00cc7a;
+            --danger-color: #ff3742;
+            --dark-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --light-bg: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --card-bg: rgba(255, 255, 255, 0.25);
+            --text-color: #333;
+            --shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            color: var(--text-color);
+            position: relative;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 100, 200, 0.3) 0%, transparent 60%),
+                radial-gradient(circle at 80% 20%, rgba(30, 60, 114, 0.4) 0%, transparent 60%),
+                radial-gradient(circle at 40% 40%, rgba(0, 150, 255, 0.2) 0%, transparent 60%),
+                radial-gradient(circle at 60% 80%, rgba(0, 0, 40, 0.5) 0%, transparent 60%);
+            z-index: -1;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .light-theme body::before {
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.4) 0%, transparent 60%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.3) 0%, transparent 60%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            33% { transform: translateY(-30px) rotate(1deg) scale(1.05); }
+            66% { transform: translateY(-15px) rotate(-0.5deg) scale(0.98); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.1), 
+                inset 0 2px 0 rgba(255, 255, 255, 0.4),
+                0 0 100px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.4em;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--accent-color);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 193, 7, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 3;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.6);
+        }
+
+        .visitor-counter {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--success-color);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(0, 255, 136, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: pulse 2s infinite;
+            z-index: 3;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(0, 255, 136, 0.8); }
+        }
+
+        .eye-icon {
+            animation: blink 3s infinite;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { opacity: 1; }
+            95% { opacity: 0; }
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3), 0 0 20px var(--secondary-color);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .game-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .game-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-icon {
+            font-size: 1.8em;
+        }
+
+        .game-description {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.05em;
+            flex-grow: 1;
+        }
+
+        .game-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-color), #F57C00);
+            color: #1a1a1a;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 193, 7, 0.5);
+        }
+
+        .favorite-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 5px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .favorite-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.2);
+        }
+
+        .favorite-btn.active {
+            color: var(--danger-color);
+            animation: heartBeat 0.5s;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .secret-btn {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background: linear-gradient(45deg, var(--primary-color), #004080);
+            color: white;
+            border: none;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.4);
+            z-index: 1000;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .secret-btn:hover {
+            transform: scale(1.1) rotate(180deg);
+            box-shadow: 0 15px 40px rgba(0, 102, 204, 0.6);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* --- Estilos do Modal Admin --- */
+        .admin-modal { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(135deg, rgba(0, 4, 40, 0.95), rgba(0, 78, 146, 0.95)); 
+            backdrop-filter: blur(20px); 
+            display: none; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 2000; 
+            opacity: 0; 
+            transition: opacity 0.4s ease; 
+        }
+        
+        .admin-modal.show { 
+            display: flex; 
+            opacity: 1; 
+        }
+        
+        .admin-panel { 
+            background: linear-gradient(145deg, #1a1a2e, #16213e); 
+            color: #fff; 
+            border-radius: 25px; 
+            padding: 40px; 
+            max-width: 900px; 
+            width: 95%; 
+            position: relative; 
+            border: 3px solid var(--primary-color); 
+            box-shadow: 0 25px 80px rgba(0, 102, 204, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1); 
+            max-height: 90vh; 
+            overflow-y: auto; 
+        }
+        
+        .admin-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 35px; 
+            padding-bottom: 20px; 
+            border-bottom: 2px solid rgba(0, 102, 204, 0.3); 
+            background: linear-gradient(90deg, rgba(0, 102, 204, 0.1), transparent); 
+            margin: -20px -20px 35px -20px; 
+            padding: 20px; 
+            border-radius: 20px 20px 0 0; 
+        }
+        
+        .admin-title { 
+            font-size: 1.5em; 
+            font-weight: bold; 
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        
+        .close-btn { 
+            background: linear-gradient(45deg, var(--danger-color), #ff3742); 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4); 
+        }
+        
+        .close-btn:hover { 
+            background: linear-gradient(45deg, #ff3742, var(--danger-color)); 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6); 
+        }
+        
+        .access-restricted { 
+            text-align: center; 
+            margin: 40px 0; 
+            background: rgba(0, 102, 204, 0.1); 
+            padding: 30px; 
+            border-radius: 20px; 
+            border: 2px solid rgba(0, 102, 204, 0.3); 
+        }
+        
+        .shield-icon { 
+            font-size: 3em; 
+            margin-bottom: 15px; 
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6)); 
+        }
+        
+        .access-text { 
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+            font-weight: bold; 
+            font-size: 1.3em; 
+            margin-bottom: 30px; 
+        }
+        
+        .password-input { 
+            width: 100%; 
+            padding: 18px 25px; 
+            border: 2px solid rgba(0, 102, 204, 0.3); 
+            border-radius: 15px; 
+            background: rgba(255, 255, 255, 0.05); 
+            color: #fff; 
+            font-size: 16px; 
+            margin-bottom: 25px; 
+            transition: all 0.3s ease; 
+            backdrop-filter: blur(10px); 
+        }
+        
+        .password-input:focus { 
+            outline: none; 
+            border-color: var(--secondary-color); 
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.4); 
+            background: rgba(255, 255, 255, 0.1); 
+        }
+        
+        .password-input::placeholder { 
+            color: rgba(255, 255, 255, 0.5); 
+        }
+        
+        .enter-btn { 
+            width: 100%; 
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color)); 
+            color: white; 
+            border: none; 
+            padding: 18px; 
+            border-radius: 15px; 
+            font-weight: bold; 
+            font-size: 16px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4); 
+        }
+        
+        .enter-btn:hover { 
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); 
+            transform: translateY(-3px); 
+            box-shadow: 0 12px 35px rgba(0, 212, 255, 0.6); 
+        }
+        
+        .restriction-text { 
+            text-align: center; 
+            color: rgba(255, 255, 255, 0.6); 
+            font-size: 0.9em; 
+            margin-top: 20px; 
+            font-style: italic; 
+        }
+        
+        .admin-form { 
+            display: none; 
+        }
+        
+        .admin-form.show { 
+            display: block; 
+            animation: fadeInUp 0.5s ease; 
+        }
+        
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        .form-section { 
+            background: linear-gradient(145deg, rgba(0, 102, 204, 0.1), rgba(0, 212, 255, 0.05)); 
+            padding: 30px; 
+            border-radius: 20px; 
+            border: 2px solid rgba(0, 102, 204, 0.2); 
+            backdrop-filter: blur(10px); 
+            margin-bottom: 25px; 
+        }
+        
+        .section-title { 
+            color: var(--secondary-color); 
+            font-size: 1.2em; 
+            font-weight: bold; 
+            margin-bottom: 25px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+        
+        .form-group { 
+            margin-bottom: 20px; 
+        }
+        
+        .form-group label { 
+            display: block; 
+            margin-bottom: 10px; 
+            color: var(--secondary-color); 
+            font-weight: 600; 
+            font-size: 0.95em; 
+        }
+        
+        .form-group input, .form-group textarea { 
+            width: 100%; 
+            padding: 15px 20px; 
+            border: 2px solid rgba(0, 102, 204, 0.3); 
+            border-radius: 12px; 
+            background: rgba(255, 255, 255, 0.05); 
+            color: #fff; 
+            font-size: 14px; 
+            transition: all 0.3s ease; 
+            backdrop-filter: blur(5px); 
+            font-family: 'Poppins', sans-serif; 
+        }
+        
+        .form-group input:focus, .form-group textarea:focus { 
+            outline: none; 
+            border-color: var(--secondary-color); 
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); 
+            background: rgba(255, 255, 255, 0.1); 
+        }
+        
+        .form-group textarea { 
+            resize: vertical; 
+            min-height: 90px; 
+        }
+        
+        .add-game-btn { 
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color)); 
+            color: white; 
+            border: none; 
+            padding: 18px 35px; 
+            border-radius: 15px; 
+            font-weight: bold; 
+            font-size: 1.1em; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            width: 100%; 
+            margin-top: 15px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4); 
+        }
+        
+        .add-game-btn:hover { 
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); 
+            transform: translateY(-3px); 
+            box-shadow: 0 12px 35px rgba(0, 212, 255, 0.6); 
+        }
+        
+        /* --- Estilos do GPT com OpenAI --- */
+        .gpt-btn { 
+            position: fixed; 
+            bottom: 35px; 
+            left: 35px; 
+            background: linear-gradient(45deg, #10a37f, #1a7f72); 
+            color: white; 
+            border: none; 
+            width: 70px; 
+            height: 70px; 
+            border-radius: 50%; 
+            font-size: 28px; 
+            cursor: pointer; 
+            transition: all 0.4s ease; 
+            box-shadow: 0 10px 30px rgba(16, 163, 127, 0.4); 
+            z-index: 999; 
+            border: 2px solid rgba(255, 255, 255, 0.2); 
+            animation: gptPulse 2s infinite; 
+        }
+        
+        @keyframes gptPulse { 
+            0%, 100% { box-shadow: 0 10px 30px rgba(16, 163, 127, 0.4); } 
+            50% { box-shadow: 0 15px 40px rgba(16, 163, 127, 0.8), 0 0 50px rgba(16, 163, 127, 0.3); } 
+        }
+        
+        .gpt-btn:hover { 
+            transform: scale(1.1); 
+            box-shadow: 0 15px 40px rgba(16, 163, 127, 0.8); 
+        }
+        
+        .gpt-modal { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(135deg, rgba(0, 4, 40, 0.95), rgba(0, 78, 146, 0.95)); 
+            backdrop-filter: blur(20px); 
+            display: none; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 3000; 
+            opacity: 0; 
+            transition: opacity 0.4s ease; 
+        }
+        
+        .gpt-modal.show { 
+            display: flex; 
+            opacity: 1; 
+        }
+        
+        .gpt-container { 
+            background: linear-gradient(145deg, #1a1a2e, #16213e); 
+            border-radius: 25px; 
+            width: 90%; 
+            max-width: 800px; 
+            height: 85%; 
+            max-height: 800px; 
+            display: flex; 
+            flex-direction: column; 
+            border: 3px solid #10a37f; 
+            box-shadow: 0 25px 80px rgba(16, 163, 127, 0.4); 
+            overflow: hidden; 
+        }
+        
+        .gpt-header { 
+            background: linear-gradient(90deg, #10a37f, #1a7f72); 
+            color: white; 
+            padding: 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .gpt-title { 
+            font-size: 1.4em; 
+            font-weight: bold; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+        
+        .gpt-close { 
+            background: rgba(255, 255, 255, 0.2); 
+            color: white; 
+            border: none; 
+            padding: 10px 15px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: all 0.3s ease; 
+        }
+        
+        .gpt-close:hover { 
+            background: rgba(255, 255, 255, 0.3); 
+            transform: scale(1.05); 
+        }
+        
+        .gpt-messages { 
+            flex: 1; 
+            padding: 20px; 
+            overflow-y: auto; 
+            background: rgba(0, 0, 0, 0.2); 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+        }
+        
+        .gpt-message { 
+            padding: 15px 20px; 
+            border-radius: 18px; 
+            max-width: 85%; 
+            word-wrap: break-word; 
+            animation: messageSlide 0.3s ease; 
+            line-height: 1.5; 
+        }
+        
+        .gpt-message.user { 
+            background: linear-gradient(45deg, #10a37f, #1a7f72); 
+            color: white; 
+            align-self: flex-end; 
+            border-bottom-right-radius: 5px; 
+        }
+        
+        .gpt-message.bot { 
+            background: rgba(255, 255, 255, 0.1); 
+            color: white; 
+            align-self: flex-start; 
+            border-bottom-left-radius: 5px; 
+            border: 1px solid rgba(16, 163, 127, 0.3); 
+            white-space: pre-wrap; 
+        }
+        
+        .gpt-input-container { 
+            padding: 20px; 
+            background: rgba(0, 0, 0, 0.3); 
+            border-top: 1px solid rgba(16, 163, 127, 0.3); 
+        }
+        
+        .gpt-settings { 
+            display: flex; 
+            gap: 10px; 
+            margin-bottom: 10px; 
+            align-items: center; 
+        }
+        
+        .api-key-input { 
+            flex: 1; 
+            padding: 10px 15px; 
+            border: 2px solid rgba(16, 163, 127, 0.3); 
+            border-radius: 20px; 
+            background: rgba(255, 255, 255, 0.05); 
+            color: white; 
+            font-size: 12px; 
+            backdrop-filter: blur(10px); 
+            font-family: 'Poppins', sans-serif; 
+        }
+        
+        .api-key-input:focus { 
+            outline: none; 
+            border-color: #10a37f; 
+            box-shadow: 0 0 15px rgba(16, 163, 127, 0.3); 
+        }
+        
+        .api-key-input::placeholder { 
+            color: rgba(255, 255, 255, 0.5); 
+        }
+        
+        .api-status { 
+            padding: 8px 12px; 
+            border-radius: 15px; 
+            font-size: 11px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+        }
+        
+        .api-status.connected { 
+            background: rgba(16, 163, 127, 0.2); 
+            color: #10a37f; 
+            border: 1px solid rgba(16, 163, 127, 0.5); 
+        }
+        
+        .api-status.disconnected { 
+            background: rgba(255, 71, 87, 0.2); 
+            color: var(--danger-color); 
+            border: 1px solid rgba(255, 71, 87, 0.5); 
+        }
+        
+        .gpt-input-row { 
+            display: flex; 
+            gap: 10px; 
+            align-items: flex-end; 
+        }
+        
+        .gpt-input { 
+            flex: 1; 
+            padding: 15px 20px; 
+            border: 2px solid rgba(16, 163, 127, 0.3); 
+            border-radius: 25px; 
+            background: rgba(255, 255, 255, 0.05); 
+            color: white; 
+            font-size: 14px; 
+            resize: none; 
+            max-height: 120px; 
+            backdrop-filter: blur(10px); 
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gpt-input:focus { 
+            outline: none; 
+            border-color: #10a37f; 
+            box-shadow: 0 0 20px rgba(16, 163, 127, 0.3); 
+        }
+        
+        .gpt-input::placeholder { 
+            color: rgba(255, 255, 255, 0.5); 
+        }
+        
+        .gpt-send { 
+            background: linear-gradient(45deg, #10a37f, #1a7f72); 
+            color: white; 
+            border: none; 
+            padding: 15px 20px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: all 0.3s ease; 
+            white-space: nowrap; 
+        }
+        
+        .gpt-send:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 5px 15px rgba(16, 163, 127, 0.4); 
+        }
+        
+        .gpt-send:disabled { 
+            opacity: 0.5; 
+            cursor: not-allowed; 
+        }
+        
+        .typing-indicator { 
+            display: none; 
+            align-self: flex-start; 
+            background: rgba(255, 255, 255, 0.1); 
+            padding: 15px 20px; 
+            border-radius: 18px; 
+            border-bottom-left-radius: 5px; 
+            border: 1px solid rgba(16, 163, 127, 0.3); 
+        }
+        
+        .typing-dots { 
+            display: flex; 
+            gap: 4px; 
+        }
+        
+        .typing-dots span { 
+            width: 8px; 
+            height: 8px; 
+            border-radius: 50%; 
+            background: #10a37f; 
+            animation: typing 1.4s infinite; 
+        }
+        
+        .typing-dots span:nth-child(2) { 
+            animation-delay: 0.2s; 
+        }
+        
+        .typing-dots span:nth-child(3) { 
+            animation-delay: 0.4s; 
+        }
+        
+        @keyframes typing { 
+            0%, 60%, 100% { opacity: 0.3; } 
+            30% { opacity: 1; } 
+        }
+        
+        @keyframes messageSlide { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        /* Estilos para previsão do tempo */
+        .weather-info { 
+            background: linear-gradient(135deg, #00b4db, #0083b0); 
+            padding: 15px; 
+            border-radius: 15px; 
+            margin: 10px 0; 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+        }
+        
+        .weather-city { 
+            font-size: 1.2em; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+        
+        .weather-temp { 
+            font-size: 2em; 
+            font-weight: bold; 
+            margin: 10px 0; 
+        }
+        
+        .weather-details { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px; 
+            margin-top: 10px; 
+        }
+        
+        .weather-detail { 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+            font-size: 0.9em; 
+        }
+        
+        .weather-tip { 
+            margin-top: 10px; 
+            padding: 8px; 
+            background: rgba(255, 255, 255, 0.1); 
+            border-radius: 8px; 
+            font-style: italic; 
+        }
+        
+        /* Estilos para notificações da Rataiada */
+        .rataiada-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa726);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            z-index: 10000;
+            max-width: 300px;
+            animation: slideInRight 0.5s ease, slideOutRight 0.5s ease 4.5s;
+            backdrop-filter: blur(10px);
+            display: none;
+        }
+        
+        .rataiada-notification.show {
+            display: block;
+        }
+        
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .notification-icon {
+            font-size: 2em;
+            animation: bounce 2s infinite;
+        }
+        
+        .notification-text {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        
+        .notification-message {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        .close-notification {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Filtros de jogos */
+        .games-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 102, 204, 0.4);
+        }
+
+        /* Partículas de fundo */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+        }
+        
+        /* Novos estilos para o painel administrativo melhorado */
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(0, 102, 204, 0.3);
+            padding-bottom: 15px;
+        }
+        
+        .admin-tab {
+            background: rgba(0, 102, 204, 0.1);
+            border: 2px solid rgba(0, 102, 204, 0.3);
+            color: var(--secondary-color);
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .admin-tab:hover {
+            background: rgba(0, 102, 204, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .admin-tab.active {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border-color: var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+        
+        .admin-tab-content {
+            display: none;
+        }
+        
+        .admin-tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(145deg, rgba(0, 102, 204, 0.1), rgba(0, 212, 255, 0.05));
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid rgba(0, 102, 204, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+        }
+        
+        .games-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            border: 2px solid rgba(0, 102, 204, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .game-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .game-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .game-item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .game-item-icon {
+            font-size: 1.5em;
+        }
+        
+        .game-item-name {
+            font-weight: 600;
+        }
+        
+        .game-item-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8em;
+        }
+        
+        .action-btn.edit {
+            background: rgba(255, 193, 7, 0.2);
+            border-color: rgba(255, 193, 7, 0.4);
+        }
+        
+        .action-btn.delete {
+            background: rgba(255, 71, 87, 0.2);
+            border-color: rgba(255, 71, 87, 0.4);
+        }
+        
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .action-btn.edit:hover {
+            background: rgba(255, 193, 7, 0.4);
+        }
+        
+        .action-btn.delete:hover {
+            background: rgba(255, 71, 87, 0.4);
+        }
+        
+        .settings-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--secondary-color);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .danger-zone {
+            border: 2px solid rgba(255, 71, 87, 0.4);
+            background: rgba(255, 71, 87, 0.1);
+        }
+        
+        .danger-btn {
+            background: linear-gradient(45deg, var(--danger-color), #ff3742);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .danger-btn:hover {
+            background: linear-gradient(45deg, #ff3742, var(--danger-color));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+        
+        /* Media queries para responsividade */
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .header h1 { font-size: 2.5em; }
+            .games-grid { grid-template-columns: 1fr; gap: 20px; }
+            .gpt-container { width: 95%; height: 90%; }
+            .gpt-settings { flex-direction: column; }
+            .api-key-input { margin-bottom: 10px; }
+            .weather-details { grid-template-columns: 1fr; }
+            .rataiada-notification {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+            .theme-toggle, .visitor-counter {
+                position: relative;
+                top: auto;
+                left: auto;
+                right: auto;
+                margin: 10px auto;
+                display: inline-block;
+            }
+            .games-filter {
+                gap: 10px;
+            }
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+            .admin-tabs {
+                flex-direction: column;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de fundo -->
+    <div id="particles-js"></div>
+
+    <!-- Notificação da Rataiada -->
+    <div class="rataiada-notification" id="rataiadaNotification">
+        <div class="notification-content">
+            <div class="notification-icon">🐀</div>
+            <div class="notification-text">
+                <div class="notification-title">E aí, Rataiada!</div>
+                <div class="notification-message" id="notificationMessage">E a rataiada né vida!</div>
+            </div>
+            <button class="close-notification" onclick="closeNotification()">×</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="theme-toggle" id="themeToggle">
+                <span>🌙</span>
+                <span>Modo Escuro</span>
+            </div>
+            <div class="visitor-counter">
+                <span class="eye-icon">👁️</span>
+                <span id="visitorCount">1</span>
+                <span>online</span>
+            </div>
+            <h1>🎮 Hub da Rataiada 💻</h1>
+            <p>A central definitiva da galera!</p>
+            <div style="margin-top: 15px; padding: 10px 20px; background: rgba(255, 193, 7, 0.2); border: 2px solid rgba(255, 193, 7, 0.4); border-radius: 15px; backdrop-filter: blur(10px);">
+                <p style="color: #ffc107; font-weight: bold; margin: 0; font-size: 1.1em;">⚠️ Hack para tarefas em breve... 🔧</p>
+            </div>
+            <p style="margin-top: 10px; font-size: 1em; color: rgba(255, 255, 255, 0.8);">📚 Escola: Roldão Lopes de Barros</p>
+        </div>
+
+        <!-- Filtros de jogos -->
+        <div class="games-filter">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="favorites">Favoritos</button>
+            <button class="filter-btn" data-filter="games">Jogos</button>
+            <button class="filter-btn" data-filter="tools">Ferramentas</button>
+        </div>
+
+        <div class="games-grid" id="gamesGrid"></div>
+
+        <div class="admin-modal" id="adminModal">
+            <div class="admin-panel">
+                <div class="admin-header">
+                    <div class="admin-title">🔒 Painel Administrativo Rataiada</div>
+                    <button class="close-btn" onclick="hideAdmin()">✕ Fechar</button>
+                </div>
+                
+                <div id="loginForm">
+                    <div class="access-restricted">
+                        <div class="shield-icon">🛡️</div>
+                        <div class="access-text">🔒 Acesso Restrito</div>
+                    </div>
+                    
+                    <input type="password" class="password-input" id="passwordInput" placeholder="Senha de Administrador" onkeypress="checkEnter(event)">
+                    <button class="enter-btn" onclick="checkPassword()">🔓 ENTRAR</button>
+                    
+                    <div class="restriction-text">Acesso restrito apenas para donos do grupo da Rataiada</div>
+                </div>
+
+                <div class="admin-form" id="adminForm">
+                    <h3 style="color: #00d4ff; margin-bottom: 30px; text-align: center; font-size: 1.4em;">⚡ Painel de Controle da Rataiada</h3>
+                    
+                    <div class="admin-tabs">
+                        <div class="admin-tab active" data-tab="dashboard">📊 Dashboard</div>
+                        <div class="admin-tab" data-tab="games">🎮 Gerenciar Jogos</div>
+                        <div class="admin-tab" data-tab="settings">⚙️ Configurações</div>
+                    </div>
+                    
+                    <!-- Dashboard -->
+                    <div class="admin-tab-content active" id="dashboard-tab">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value" id="totalGames">0</div>
+                                <div class="stat-label">Total de Jogos</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="customGames">0</div>
+                                <div class="stat-label">Jogos Customizados</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="favoriteCount">0</div>
+                                <div class="stat-label">Favoritos</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="visitorStats">1</div>
+                                <div class="stat-label">Visitantes Online</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <div class="section-title">📈 Estatísticas Rápidas</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <h4 style="color: var(--secondary-color); margin-bottom: 10px;">Jogos Mais Acessados</h4>
+                                    <div id="topGamesList">
+                                        <p style="color: rgba(255, 255, 255, 0.7);">Carregando...</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--secondary-color); margin-bottom: 10px;">Ações Rápidas</h4>
+                                    <button class="action-btn" style="width: 100%; margin-bottom: 10px;" onclick="switchTab('games')">➕ Adicionar Jogo</button>
+                                    <button class="action-btn" style="width: 100%;" onclick="exportGames()">📤 Exportar Dados</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Gerenciar Jogos -->
+                    <div class="admin-tab-content" id="games-tab">
+                        <div class="form-section">
+                            <div class="section-title">🎮 Adicionar Novo Site/Jogo</div>
+                            <div class="form-group">
+                                <label>Nome do Site/Jogo:</label>
+                                <input type="text" id="gameName" placeholder="Ex: Discord, YouTube, etc.">
+                            </div>
+                            <div class="form-group">
+                                <label>Ícone (emoji):</label>
+                                <input type="text" id="gameIcon" placeholder="Ex: 💬, 📺, etc." maxlength="2">
+                            </div>
+                            <div class="form-group">
+                                <label>Descrição:</label>
+                                <textarea id="gameDescription" placeholder="Descreva o que é este site/jogo e para que serve..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Link:</label>
+                                <input type="url" id="gameLink" placeholder="https://exemplo.com">
+                            </div>
+                            <button class="add-game-btn" onclick="addGame()">⚡ Adicionar ao Hub</button>
+                        </div>
+                        
+                        <div class="form-section">
+                            <div class="section-title">📋 Jogos Adicionados</div>
+                            <div class="games-list" id="adminGamesList">
+                                <!-- Lista de jogos será preenchida aqui -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Configurações -->
+                    <div class="admin-tab-content" id="settings-tab">
+                        <div class="form-section">
+                            <div class="section-title">🔧 Configurações Gerais</div>
+                            
+                            <div class="settings-option">
+                                <div>
+                                    <h4 style="color: var(--secondary-color); margin-bottom: 5px;">Notificações da Rataiada</h4>
+                                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9em;">Ativar notificações automáticas</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="notificationsToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="settings-option">
+                                <div>
+                                    <h4 style="color: var(--secondary-color); margin-bottom: 5px;">Modo Escuro Padrão</h4>
+                                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9em;">Usar tema escuro como padrão</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="darkModeToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="settings-option">
+                                <div>
+                                    <h4 style="color: var(--secondary-color); margin-bottom: 5px;">Auto-expansão de Texto</h4>
+                                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9em;">Expandir campos de texto automaticamente</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoExpandToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section danger-zone">
+                            <div class="section-title">⚠️ Zona de Perigo</div>
+                            <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 15px;">Ações irreversíveis. Use com cuidado!</p>
+                            
+                            <button class="danger-btn" onclick="resetAllGames()">🗑️ Resetar Todos os Jogos</button>
+                            <button class="danger-btn" onclick="clearAllData()">💥 Limpar Todos os Dados</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gpt-modal" id="gptModal">
+            <div class="gpt-container">
+                <div class="gpt-header">
+                    <div class="gpt-title">🤖 Rataiada GPT Pro</div>
+                    <button class="gpt-close" onclick="closeGPT()">✕ Fechar</button>
+                </div>
+                
+                <div class="gpt-messages" id="gptMessages">
+                    <div class="gpt-message bot">
+                        🤖 Olá! Eu sou o Rataiada GPT Pro com poder da OpenAI! 
+
+Para usar a IA avançada, insira sua chave da API do OpenAI no campo abaixo. Sem a chave, funcionarei no modo básico educativo.
+
+🔑 Como conseguir uma API Key:
+1. Vá para: https://platform.openai.com/api-keys
+2. Faça login/cadastro
+3. Clique em "Create new secret key"
+4. Cole a chave no campo abaixo
+
+Como posso te ajudar hoje? 📚✨
+                    </div>
+                    <div class="typing-indicator" id="typingIndicator">
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gpt-input-container">
+                    <div class="gpt-settings">
+                        <input type="password" class="api-key-input" id="apiKeyInput" placeholder="Cole sua API Key da OpenAI aqui..." onchange="validateApiKey()">
+                        <div class="api-status disconnected" id="apiStatus">Desconectado</div>
+                    </div>
+                    <div class="gpt-input-row">
+                        <textarea class="gpt-input" id="gptInput" placeholder="Digite sua pergunta ou mensagem..." rows="1" onkeypress="handleGPTKeyPress(event)"></textarea>
+                        <button class="gpt-send" id="gptSendBtn" onclick="sendGPTMessage()">🚀 Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="gpt-btn" onclick="openGPT()" title="Rataiada GPT Pro">🤖</button>
+        <button class="secret-btn" onclick="showAdmin()">⚙️</button>
+    </div>
+
+    <!-- Script para partículas -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // =======================================================
+        // 🎨 SISTEMA DE TEMAS
+        // =======================================================
+        
+        const themeToggle = document.getElementById('themeToggle');
+        const isLightTheme = localStorage.getItem('theme') === 'light';
+        
+        function initTheme() {
+            if (isLightTheme) {
+                document.body.classList.add('light-theme');
+                themeToggle.innerHTML = '<span>☀️</span><span>Modo Claro</span>';
+            } else {
+                document.body.classList.remove('light-theme');
+                themeToggle.innerHTML = '<span>🌙</span><span>Modo Escuro</span>';
+            }
+        }
+        
+        function toggleTheme() {
+            if (document.body.classList.contains('light-theme')) {
+                document.body.classList.remove('light-theme');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<span>🌙</span><span>Modo Escuro</span>';
+            } else {
+                document.body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<span>☀️</span><span>Modo Claro</span>';
+            }
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        
+        // =======================================================
+        // 🎯 SISTEMA DE FILTROS E FAVORITOS
+        // =======================================================
+        
+        let favoriteGames = JSON.parse(localStorage.getItem('favoriteGames') || '[]');
+        
+        function initFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remover classe active de todos os botões
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Adicionar classe active ao botão clicado
+                    this.classList.add('active');
+                    
+                    // Filtrar jogos
+                    const filter = this.getAttribute('data-filter');
+                    filterGames(filter);
+                });
+            });
+        }
+        
+        function filterGames(filter) {
+            const gameCards = document.querySelectorAll('.game-card');
+            
+            gameCards.forEach(card => {
+                const gameName = card.querySelector('.game-title').textContent.toLowerCase();
+                const isFavorite = card.querySelector('.favorite-btn').classList.contains('active');
+                
+                let showCard = false;
+                
+                switch(filter) {
+                    case 'all':
+                        showCard = true;
+                        break;
+                    case 'favorites':
+                        showCard = isFavorite;
+                        break;
+                    case 'games':
+                        showCard = gameName.includes('jogo') || gameName.includes('minecraft') || 
+                                  gameName.includes('crazy') || gameName.includes('game');
+                        break;
+                    case 'tools':
+                        showCard = !(gameName.includes('jogo') || gameName.includes('minecraft') || 
+                                   gameName.includes('crazy') || gameName.includes('game'));
+                        break;
+                }
+                
+                card.style.display = showCard ? 'flex' : 'none';
+            });
+        }
+        
+        function toggleFavorite(gameName) {
+            const index = favoriteGames.indexOf(gameName);
+            
+            if (index === -1) {
+                favoriteGames.push(gameName);
+            } else {
+                favoriteGames.splice(index, 1);
+            }
+            
+            localStorage.setItem('favoriteGames', JSON.stringify(favoriteGames));
+            renderGames();
+            updateAdminStats();
+        }
+        
+        // =======================================================
+        // 🐀 SISTEMA DE NOTIFICAÇÕES DA RATAIADA
+        // =======================================================
+        
+        let notificationInterval;
+        let lastNotificationTime = 0;
+        const NOTIFICATION_DELAY = 5 * 60 * 1000; // 5 minutos em milissegundos
+        
+        // Mensagens divertidas da Rataiada
+        const rataiadaMessages = [
+            "E a rataiada né vida! 🐀",
+            "Fala, Rataiada! Tudo na paz? ✌️",
+            "A Rataiada domina! 💪",
+            "Que isso, Rataiada! 🔥",
+            "Bora estudar, Rataiada! 📚",
+            "Rataiada no controle! 🎮",
+            "Alô, Rataiada! 👋",
+            "Rataiada presente! 🐭",
+            "A galera chegou! 🎉",
+            "Roldão é nosso! 🏫"
+        ];
+        
+        function initRataiadaNotifications() {
+            // Iniciar o intervalo de notificações
+            notificationInterval = setInterval(showRataiadaNotification, NOTIFICATION_DELAY);
+            
+            // Mostrar primeira notificação após 10 segundos
+            setTimeout(showRataiadaNotification, 10000);
+            
+            console.log('🐀 Sistema de notificações da Rataiada ativado!');
+        }
+        
+        function showRataiadaNotification() {
+            const now = Date.now();
+            
+            // Verificar se já passou tempo suficiente desde a última notificação
+            if (now - lastNotificationTime < NOTIFICATION_DELAY) {
+                return;
+            }
+            
+            lastNotificationTime = now;
+            
+            const notification = document.getElementById('rataiadaNotification');
+            const messageElement = document.getElementById('notificationMessage');
+            
+            // Escolher mensagem aleatória
+            const randomMessage = rataiadaMessages[Math.floor(Math.random() * rataiadaMessages.length)];
+            messageElement.textContent = randomMessage;
+            
+            // Mostrar notificação
+            notification.classList.add('show');
+            
+            // Remover automaticamente após 5 segundos
+            setTimeout(() => {
+                closeNotification();
+            }, 5000);
+            
+            // Efeito sonoro opcional (descomente se quiser)
+            // playNotificationSound();
+        }
+        
+        function closeNotification() {
+            const notification = document.getElementById('rataiadaNotification');
+            notification.classList.remove('show');
+        }
+        
+        function playNotificationSound() {
+            // Criar um som simples usando Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (error) {
+                console.log('Som de notificação não suportado');
+            }
+        }
+        
+        // Configurações do GPT
+        let openaiApiKey = '';
+        let isApiKeyValid = false;
+        let conversationHistory = [];
+        
+        // Array para armazenar os jogos (sem o ChatGPT)
+        const defaultGames = [
+            { name: "Pasta de Jogos Completa", icon: "📁", description: "Acesse nossa coleção completa de jogos! Dentro dessa pasta você encontra vários jogos incríveis para baixar.", link: "https://drive.google.com/drive/folders/1Fa0E3128_Fq0UTCtHmctLFYdK7BNsH0O" },
+            { name: "Minecraft Online", icon: "⛏️", description: "Jogue Minecraft diretamente no navegador! Construa, explore e sobreviva no mundo dos blocos sem precisar baixar nada.", link: "https://sites.google.com/classroom.center/view/1-8-8-mc" },
+            { name: "Crazy Games", icon: "🎯", description: "Plataforma com centenas de jogos online grátis! Jogos de ação, aventura, quebra-cabeça e muito mais para jogar no navegador.", link: "https://www.crazygames.com/" },
+            { name: "SoundCloud Music", icon: "🎵", description: "Descubra e escute milhões de músicas, podcasts e sounds de artistas do mundo todo! A melhor plataforma para música online.", link: "https://soundcloud.com/discover" },
+            { name: "Site Desbloqueador", icon: "🔓", description: "Acesse qualquer site bloqueado na escola! Ferramenta para contornar restrições de rede e navegar livremente.", link: "https://www.kadama.com/unblockwebsites.html" },
+            { name: "Gamaverse", icon: "🌟", description: "Portal brasileiro de jogos com reviews, notícias e conteúdo gamer! Descubra os melhores jogos e fique por dentro das novidades.", link: "https://gamaverse.com.br/" }
+        ];
+
+        let allGames = [...defaultGames];
+
+        function renderGames() {
+            const gamesGrid = document.getElementById('gamesGrid');
+            gamesGrid.innerHTML = '';
+            allGames.forEach(game => {
+                const gameCard = document.createElement('div');
+                gameCard.className = 'game-card';
+                
+                let buttonText = '🎮 Acessar';
+                if (game.name === 'Minecraft Online') buttonText = '🎮 Jogar Online';
+                else if (game.name === 'Pasta de Jogos Completa') buttonText = '📥 Acessar Jogos';
+                else if (game.name === 'Crazy Games') buttonText = '🎯 Jogar Agora';
+                else if (game.name === 'SoundCloud Music') buttonText = '🎵 Escutar Música';
+                else if (game.name === 'Site Desbloqueador') buttonText = '🔓 Desbloquear Sites';
+                else if (game.name === 'Gamaverse') buttonText = '🌟 Explorar Portal';
+                
+                const isFavorite = favoriteGames.includes(game.name);
+                
+                gameCard.innerHTML = `
+                    <div class="game-title">
+                        <span class="game-icon">${game.icon}</span>
+                        ${game.name}
+                    </div>
+                    <div class="game-description">${game.description}</div>
+                    <div class="game-actions">
+                        <a href="${game.link}" target="_blank" rel="noopener" class="download-btn">${buttonText}</a>
+                        <button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${game.name}')">
+                            ${isFavorite ? '❤️' : '🤍'}
+                        </button>
+                    </div>
+                `;
+                gamesGrid.appendChild(gameCard);
+            });
+            
+            // Atualizar lista de jogos no painel admin
+            updateAdminGamesList();
+        }
+
+        // --- Funções do Admin ---
+        function loadCustomGames() { 
+            const savedGames = JSON.parse(localStorage.getItem('customGames') || '[]');
+            allGames = [...defaultGames, ...savedGames];
+        }
+        
+        function saveCustomGames() { 
+            const customGames = allGames.slice(defaultGames.length); 
+            localStorage.setItem('customGames', JSON.stringify(customGames)); 
+        }
+        
+        function addGame() { 
+            const name = document.getElementById('gameName').value.trim(); 
+            const icon = document.getElementById('gameIcon').value.trim() || '🎮'; 
+            const description = document.getElementById('gameDescription').value.trim(); 
+            const link = document.getElementById('gameLink').value.trim(); 
+            
+            if (!name || !description || !link) { 
+                alert('Por favor, preencha todos os campos obrigatórios!'); 
+                return; 
+            } 
+            
+            const newGame = { name, icon, description, link }; 
+            allGames.push(newGame); 
+            saveCustomGames(); 
+            renderGames(); 
+            
+            document.getElementById('gameName').value = ''; 
+            document.getElementById('gameIcon').value = ''; 
+            document.getElementById('gameDescription').value = ''; 
+            document.getElementById('gameLink').value = ''; 
+            
+            alert('🎉 Jogo adicionado com sucesso!'); 
+            updateAdminStats();
+        }
+        
+        function showAdmin() { 
+            const modal = document.getElementById('adminModal'); 
+            modal.classList.add('show'); 
+            setTimeout(() => document.getElementById('passwordInput').focus(), 100); 
+        }
+        
+        function hideAdmin() { 
+            const modal = document.getElementById('adminModal'); 
+            modal.classList.remove('show'); 
+            document.getElementById('loginForm').style.display = 'block'; 
+            document.getElementById('adminForm').classList.remove('show'); 
+            document.getElementById('passwordInput').value = ''; 
+        }
+        
+        function checkPassword() { 
+            const password = document.getElementById('passwordInput').value; 
+            if (password === 'rataiada2025') { 
+                document.getElementById('loginForm').style.display = 'none'; 
+                document.getElementById('adminForm').classList.add('show'); 
+                updateAdminStats();
+                updateAdminGamesList();
+            } else { 
+                alert('❌ Senha incorreta!'); 
+                document.getElementById('passwordInput').value = ''; 
+                document.getElementById('passwordInput').focus(); 
+            } 
+        }
+        
+        function checkEnter(event) { 
+            if (event.key === 'Enter') checkPassword(); 
+        }
+        
+        // =======================================================
+        // 🛠️ FUNÇÕES DO PAINEL ADMINISTRATIVO MELHORADO
+        // =======================================================
+        
+        function switchTab(tabName) {
+            // Remover classe active de todas as abas e conteúdos
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.admin-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Adicionar classe active à aba e conteúdo selecionados
+            document.querySelector(`.admin-tab[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+        
+        function updateAdminStats() {
+            document.getElementById('totalGames').textContent = allGames.length;
+            document.getElementById('customGames').textContent = allGames.length - defaultGames.length;
+            document.getElementById('favoriteCount').textContent = favoriteGames.length;
+            document.getElementById('visitorStats').textContent = document.getElementById('visitorCount').textContent;
+            
+            // Atualizar lista de jogos mais acessados
+            const topGamesList = document.getElementById('topGamesList');
+            topGamesList.innerHTML = '';
+            
+            // Simular jogos mais acessados (em um sistema real, isso viria de analytics)
+            const topGames = allGames.slice(0, 3);
+            topGames.forEach((game, index) => {
+                const gameItem = document.createElement('div');
+                gameItem.style.display = 'flex';
+                gameItem.style.alignItems = 'center';
+                gameItem.style.gap = '10px';
+                gameItem.style.marginBottom = '8px';
+                gameItem.style.padding = '8px';
+                gameItem.style.background = 'rgba(255, 255, 255, 0.05)';
+                gameItem.style.borderRadius = '8px';
+                
+                gameItem.innerHTML = `
+                    <span style="color: var(--accent-color); font-weight: bold;">${index + 1}.</span>
+                    <span>${game.icon}</span>
+                    <span style="flex: 1;">${game.name}</span>
+                `;
+                
+                topGamesList.appendChild(gameItem);
+            });
+        }
+        
+        function updateAdminGamesList() {
+            const adminGamesList = document.getElementById('adminGamesList');
+            adminGamesList.innerHTML = '';
+            
+            allGames.forEach((game, index) => {
+                const gameItem = document.createElement('div');
+                gameItem.className = 'game-item';
+                
+                gameItem.innerHTML = `
+                    <div class="game-item-info">
+                        <span class="game-item-icon">${game.icon}</span>
+                        <span class="game-item-name">${game.name}</span>
+                    </div>
+                    <div class="game-item-actions">
+                        <button class="action-btn edit" onclick="editGame(${index})">✏️</button>
+                        ${index >= defaultGames.length ? 
+                            `<button class="action-btn delete" onclick="deleteGame(${index})">🗑️</button>` : 
+                            `<button class="action-btn" disabled title="Jogo padrão não pode ser removido">🔒</button>`
+                        }
+                    </div>
+                `;
+                
+                adminGamesList.appendChild(gameItem);
+            });
+        }
+        
+        function deleteGame(index) {
+            if (index >= defaultGames.length && confirm('Tem certeza que deseja excluir este jogo?')) {
+                allGames.splice(index, 1);
+                saveCustomGames();
+                renderGames();
+                updateAdminStats();
+                alert('Jogo excluído com sucesso!');
+            }
+        }
+        
+        function editGame(index) {
+            const game = allGames[index];
+            
+            // Preencher formulário com dados do jogo
+            document.getElementById('gameName').value = game.name;
+            document.getElementById('gameIcon').value = game.icon;
+            document.getElementById('gameDescription').value = game.description;
+            document.getElementById('gameLink').value = game.link;
+            
+            // Mudar para a aba de jogos
+            switchTab('games');
+            
+            // Alterar o botão para "Atualizar"
+            const addBtn = document.querySelector('.add-game-btn');
+            addBtn.textContent = '⚡ Atualizar Jogo';
+            addBtn.onclick = function() { updateGame(index); };
+            
+            // Rolar para o formulário
+            document.getElementById('gameName').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function updateGame(index) {
+            const name = document.getElementById('gameName').value.trim(); 
+            const icon = document.getElementById('gameIcon').value.trim() || '🎮'; 
+            const description = document.getElementById('gameDescription').value.trim(); 
+            const link = document.getElementById('gameLink').value.trim(); 
+            
+            if (!name || !description || !link) { 
+                alert('Por favor, preencha todos os campos obrigatórios!'); 
+                return; 
+            } 
+            
+            allGames[index] = { name, icon, description, link };
+            saveCustomGames();
+            renderGames();
+            
+            // Resetar formulário
+            document.getElementById('gameName').value = ''; 
+            document.getElementById('gameIcon').value = ''; 
+            document.getElementById('gameDescription').value = ''; 
+            document.getElementById('gameLink').value = ''; 
+            
+            // Restaurar botão para "Adicionar"
+            const addBtn = document.querySelector('.add-game-btn');
+            addBtn.textContent = '⚡ Adicionar ao Hub';
+            addBtn.onclick = function() { addGame(); };
+            
+            alert('🎉 Jogo atualizado com sucesso!');
+            updateAdminStats();
+        }
+        
+        function resetAllGames() {
+            if (confirm('⚠️ ATENÇÃO: Isso irá remover todos os jogos personalizados e restaurar a lista padrão. Esta ação não pode ser desfeita. Tem certeza?')) {
+                allGames = [...defaultGames];
+                saveCustomGames();
+                renderGames();
+                updateAdminStats();
+                alert('✅ Todos os jogos foram resetados para a configuração padrão!');
+            }
+        }
+        
+        function clearAllData() {
+            if (confirm('💥 ATENÇÃO EXTREMA: Isso irá limpar TODOS os dados, incluindo jogos personalizados, favoritos e configurações. Esta ação NÃO PODE ser desfeita. Tem certeza absoluta?')) {
+                localStorage.clear();
+                allGames = [...defaultGames];
+                favoriteGames = [];
+                renderGames();
+                updateAdminStats();
+                alert('🧹 Todos os dados foram limpos! A página será recarregada.');
+                setTimeout(() => location.reload(), 2000);
+            }
+        }
+        
+        function exportGames() {
+            const data = {
+                games: allGames,
+                favorites: favoriteGames,
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'hub-rataiada-backup.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            alert('📤 Dados exportados com sucesso!');
+        }
+
+        // --- Funções do GPT com OpenAI ---
+        function validateApiKey() {
+            const apiKey = document.getElementById('apiKeyInput').value.trim();
+            const statusElement = document.getElementById('apiStatus');
+            
+            if (apiKey && apiKey.startsWith('sk-')) {
+                openaiApiKey = apiKey;
+                isApiKeyValid = true;
+                statusElement.textContent = 'Conectado';
+                statusElement.className = 'api-status connected';
+                
+                // Salvar API key
+                localStorage.setItem('openai_api_key', apiKey);
+                
+                addGPTMessage('🟢 API Key conectada! Agora posso usar todo o poder da OpenAI para te ajudar melhor!', 'bot');
+            } else {
+                openaiApiKey = '';
+                isApiKeyValid = false;
+                statusElement.textContent = 'Desconectado';
+                statusElement.className = 'api-status disconnected';
+                localStorage.removeItem('openai_api_key');
+            }
+        }
+
+        function openGPT() { 
+            const modal = document.getElementById('gptModal'); 
+            modal.classList.add('show'); 
+            document.getElementById('gptInput').focus(); 
+            
+            // Carregar API key salva
+            const savedApiKey = localStorage.getItem('openai_api_key');
+            if (savedApiKey) {
+                document.getElementById('apiKeyInput').value = savedApiKey;
+                validateApiKey();
+            }
+        }
+        
+        function closeGPT() { 
+            const modal = document.getElementById('gptModal'); 
+            modal.classList.remove('show'); 
+        }
+        
+        function sendGPTMessage() { 
+            const input = document.getElementById('gptInput'); 
+            const message = input.value.trim(); 
+            if (!message) return; 
+            
+            const sendBtn = document.getElementById('gptSendBtn');
+            sendBtn.disabled = true;
+            sendBtn.textContent = '⏳ Enviando...';
+            
+            addGPTMessage(message, 'user'); 
+            input.value = ''; 
+            showTypingIndicator(); 
+            
+            // Adicionar mensagem ao histórico
+            conversationHistory.push({ role: 'user', content: message });
+            
+            // Se tiver API key válida, usar OpenAI
+            if (isApiKeyValid && openaiApiKey) {
+                callOpenAI(message);
+            } else {
+                // Modo básico melhorado
+                setTimeout(() => { 
+                    hideTypingIndicator(); 
+                    const response = getGPTResponse(message); 
+                    addGPTMessage(response, 'bot'); 
+                    resetSendButton();
+                    
+                    // Adicionar resposta ao histórico
+                    conversationHistory.push({ role: 'assistant', content: response });
+                }, 1500 + Math.random() * 1000); 
+            }
+        }
+        
+        async function callOpenAI(message) {
+            try {
+                // Preparar histórico da conversa
+                const messages = [
+                    {
+                        role: 'system',
+                        content: `Você é o Rataiada GPT, um assistente educativo especializado para estudantes brasileiros da escola Roldão Lopes de Barros. 
+                        Seja amigável, educativo e use emojis. Ajude com todas as matérias escolares, especialmente matemática, português, história, geografia, ciências e inglês. 
+                        Responda sempre em português brasileiro, exceto quando perguntado em inglês.
+                        
+                        Contexto adicional:
+                        - O usuário faz parte do grupo "Rataiada"
+                        - Estamos no Hub da Rataiada, um site com jogos e ferramentas
+                        - Mantenha respostas claras e diretas, mas completas
+                        - Use exemplos práticos quando possível
+                        - Incentive o aprendizado e a curiosidade`
+                    },
+                    ...conversationHistory.slice(-6) // Manter apenas as últimas 6 mensagens para contexto
+                ];
+
+                const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${openaiApiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-3.5-turbo',
+                        messages: messages,
+                        max_tokens: 1000,
+                        temperature: 0.7
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    if (response.status === 429) {
+                        const errorDetail = data.error?.message || 'Limite atingido';
+                        throw new Error(`429:${errorDetail}`);
+                    } else if (response.status === 401) {
+                        throw new Error(`401:API Key inválida`);
+                    } else if (response.status === 403) {
+                        throw new Error(`403:Sem permissão`);
+                    } else {
+                        throw new Error(`${response.status}:${data.error?.message || 'Erro desconhecido'}`);
+                    }
+                }
+
+                const aiResponse = data.choices[0].message.content;
+                
+                hideTypingIndicator();
+                addGPTMessage(`🤖 ${aiResponse}`, 'bot');
+                
+                // Adicionar resposta ao histórico
+                conversationHistory.push({ role: 'assistant', content: aiResponse });
+                
+            } catch (error) {
+                console.error('Erro ao chamar OpenAI:', error);
+                hideTypingIndicator();
+                
+                let errorMessage = '';
+                let useBasicMode = false;
+                
+                if (error.message.includes('401')) {
+                    errorMessage = '🔑 **API Key inválida!**\n\nVerifique se:\n• A chave está correta\n• Não tem espaços extras\n• Começa com "sk-"\n\n💡 Usando modo básico enquanto isso...';
+                    useBasicMode = true;
+                } else if (error.message.includes('429')) {
+                    if (error.message.includes('insufficient_quota') || error.message.includes('quota')) {
+                        errorMessage = '💳 **Sem créditos na API!**\n\nSua conta OpenAI não tem créditos suficientes.\n\n🔗 Vá para: https://platform.openai.com/account/billing\nAdicione créditos à sua conta.\n\n💡 Usando modo básico enquanto isso...';
+                    } else {
+                        errorMessage = '⚠️ **Muitas requisições!**\n\nA API está recebendo muitas solicitações.\n\n⏰ Aguarde alguns segundos e tente novamente.\n\n💡 Usando modo básico enquanto isso...';
+                    }
+                    useBasicMode = true;
+                } else if (error.message.includes('403')) {
+                    errorMessage = '🚫 **Sem permissão!**\n\nSua API Key não tem permissão para usar este modelo.\n\n💡 Usando modo básico enquanto isso...';
+                    useBasicMode = true;
+                } else {
+                    errorMessage = `❌ **Erro na conexão**\n\n${error.message}\n\n💡 Usando modo básico enquanto isso...`;
+                    useBasicMode = true;
+                }
+                
+                addGPTMessage(errorMessage, 'bot');
+                
+                // Fallback automático para modo básico
+                if (useBasicMode) {
+                    setTimeout(() => {
+                        showTypingIndicator();
+                        setTimeout(() => {
+                            hideTypingIndicator();
+                            const response = getGPTResponse(message);
+                            addGPTMessage(`📚 **[Modo Básico]** ${response}`, 'bot');
+                            
+                            // Adicionar resposta ao histórico
+                            conversationHistory.push({ role: 'assistant', content: response });
+                        }, 1000);
+                    }, 1500);
+                }
+            }
+            
+            resetSendButton();
+        }
+        
+        function resetSendButton() {
+            const sendBtn = document.getElementById('gptSendBtn');
+            sendBtn.disabled = false;
+            sendBtn.textContent = '🚀 Enviar';
+        }
+        
+        function addGPTMessage(text, sender) { 
+            const messagesContainer = document.getElementById('gptMessages'); 
+            const messageDiv = document.createElement('div'); 
+            messageDiv.className = `gpt-message ${sender}`;
+            
+            // Verificar se é uma mensagem de clima (contém HTML)
+            if (text.includes('weather-info')) {
+                messageDiv.innerHTML = text; // Usar innerHTML para renderizar o HTML
+            } else {
+                messageDiv.textContent = text; // Usar textContent para texto normal
+            }
+            
+            const typingIndicator = document.getElementById('typingIndicator'); 
+            messagesContainer.insertBefore(messageDiv, typingIndicator); 
+            messagesContainer.scrollTop = messagesContainer.scrollHeight; 
+        }
+        
+        function showTypingIndicator() { 
+            const indicator = document.getElementById('typingIndicator'); 
+            indicator.style.display = 'block'; 
+            const messagesContainer = document.getElementById('gptMessages'); 
+            messagesContainer.scrollTop = messagesContainer.scrollHeight; 
+        }
+        
+        function hideTypingIndicator() { 
+            const indicator = document.getElementById('typingIndicator'); 
+            indicator.style.display = 'none'; 
+        }
+        
+        function handleGPTKeyPress(event) { 
+            if (event.key === 'Enter' && !event.shiftKey) { 
+                event.preventDefault(); 
+                sendGPTMessage(); 
+            } 
+        }
+
+        // =======================================================
+        // 🧠 SISTEMA EDUCATIVO LOCAL MELHORADO (Modo Básico)
+        // =======================================================
+        
+        const gptKnowledge = new Map([
+            // Saudações
+            [['oi', 'olá', 'e aí', 'hey', 'ola'], [
+                "Oi! Bem-vindo ao Hub da Rataiada! 🤖 O que vamos aprender hoje?",
+                "Olá! Pronto para detonar nos estudos? Me diga a matéria!",
+                "E aí! Sou o Rataiada GPT. Manda a sua dúvida que eu resolvo!"
+            ]],
+            
+            // Agradecimentos
+            [['obrigado', 'vlw', 'valeu', 'obrigada'], [
+                "Por nada! Estou sempre aqui para ensinar a galera da Rataiada! 🤖💙",
+                "De nada! Se tiver outra dúvida, é só chamar!",
+                "Tamo junto! O conhecimento não para por aqui. 💪"
+            ]],
+            
+            // Matemática
+            [['matemática', 'matematica', 'conta', 'cálculo', 'calculo'], "Matemática é demais! 🔢 Posso te ajudar com álgebra, geometria, aritmética, equações, frações, porcentagem e muito mais! Que tipo de problema matemático você tem?"],
+            
+            [['equação', 'equacao', 'equações', 'equacoes'], "📐 **Equações do 1º grau:** ax + b = 0\n• Isole o x: x = -b/a\n**Exemplo:** 2x + 4 = 0 → x = -4/2 = -2\n\nMande sua equação que eu resolvo! 🧮"],
+            
+            [['fração', 'fracao', 'frações', 'fracoes'], "🍰 **Frações:**\n• Soma: mesmo denominador, soma numeradores\n• Multiplicação: numerador × numerador, denominador × denominador\n• Divisão: multiplica pelo inverso\n**Exemplo:** 1/2 + 1/4 = 2/4 + 1/4 = 3/4"],
+            
+            [['porcentagem', 'porcento'], "📊 **Porcentagem:**\n• Para calcular: (valor × porcentagem) ÷ 100\n• Aumento: valor × (1 + porcentagem/100)\n• Desconto: valor × (1 - porcentagem/100)\n**Exemplo:** 20% de 50 = (20 × 50) ÷ 100 = 10"],
+            
+            // História
+            [['história', 'historia', 'história do brasil', 'historia do brasil'], "História é fascinante! 📚 Posso te ajudar com História do Brasil, História Geral, períodos históricos, guerras, revoluções, descobrimentos e muito mais! Que época ou evento te interessa? 🏛️"],
+            
+            [['brasil colônia', 'brasil colonia', 'descobrimento', 'período colonial', 'periodo colonial'], "🇧🇷 **Brasil Colônia (1500-1822):**\n• **1500:** Chegada de Cabral\n• **Ciclos:** Pau-brasil, açúcar, ouro\n• **Sistema:** Capitanias hereditárias\n• **Economia:** Plantation e escravidão\n\nQuer saber mais sobre algum período específico? 📖"],
+            
+            [['segunda guerra', 'guerra mundial', 'ii guerra mundial'], "⚔️ **Segunda Guerra Mundial (1939-1945):**\n• **Início:** Invasão da Polônia\n• **Eixo:** Alemanha, Itália, Japão\n• **Aliados:** EUA, URSS, Reino Unido\n• **Brasil:** Participou ao lado dos Aliados\n• **Fim:** Bombas atômicas e rendição"],
+            
+            // Geografia
+            [['geografia', 'geografia do brasil', 'relevo', 'clima'], "Geografia é o estudo do nosso planeta! 🌍 Posso te ajudar com Geografia Física, Humana, do Brasil, climatologia, relevo, população, economia e muito mais! Que tema te interessa? 🗺️"],
+            
+            [['relevo', 'montanha', 'planalto', 'planície', 'planalto brasileiro'], "🏔️ **Relevo Brasileiro:**\n• **Planaltos:** Brasileiro, das Guianas\n• **Planícies:** Amazônica, Pantanal, Costeira\n• **Depressões:** Sertaneja, Amazônica\n• **Ponto mais alto:** Pico da Neblina (2.994m)"],
+            
+            [['clima', 'climas do brasil', 'temperatura'], "🌡️ **Climas do Brasil:**\n• **Equatorial:** Amazônia (quente e úmido)\n• **Tropical:** Centro-oeste (duas estações)\n• **Semiárido:** Nordeste (seco)\n• **Subtropical:** Sul (quatro estações)"],
+            
+            // Português
+            [['português', 'portugues', 'gramática', 'gramatica', 'redação', 'redacao'], "Português é essencial! 📝 Posso te ajudar com gramática, literatura, interpretação de texto, redação, figuras de linguagem, análise sintática e muito mais! Qual sua dúvida? 📚"],
+            
+            [['sujeito', 'predicado', 'análise sintática', 'analise sintatica'], "🔍 **Análise Sintática:**\n• **Sujeito:** Quem pratica a ação\n• **Predicado:** O que se diz do sujeito\n\n**Exemplo:** \"João estuda\" → Sujeito: João / Predicado: estuda 📖"],
+            
+            [['figuras de linguagem', 'figuras de linguagem'], "🎭 **Figuras de Linguagem:**\n• **Metáfora:** Comparação implícita\n• **Metonímia:** Parte pelo todo\n• **Hipérbole:** Exagero\n• **Ironia:** Dizer o contrário\n\nQual figura você quer entender melhor?"],
+            
+            // Ciências
+            [['ciências', 'ciencias', 'biologia', 'física', 'fisica', 'química', 'quimica'], "Ciências é incrível! 🔬 Posso te ajudar com Biologia, Química, Física, corpo humano, meio ambiente, experimentos e muito mais! Que área da ciência te interessa? 🧪"],
+            
+            [['fotossíntese', 'fotossintese'], "🌱 **Fotossíntese:**\n• **Processo:** Plantas produzem energia\n• **Fórmula:** 6CO₂ + 6H₂O + luz → C₆H₁₂O₆ + 6O₂\n• **Local:** Cloroplastos (clorofila)\n\nBase da vida na Terra! 🌍"],
+            
+            [['sistema solar', 'planetas', 'terra'], "🌌 **Sistema Solar:**\n• **Sol:** Estrela central\n• **Planetas internos:** Mercúrio, Vênus, Terra, Marte\n• **Planetas externos:** Júpiter, Saturno, Urano, Netuno\n\nNossa casa cósmica! 🚀"],
+            
+            // Inglês
+            [['inglês', 'ingles', 'english', 'aprender inglês'], "English is awesome! 🇺🇸 I can help with grammar, vocabulary, conversation, translation, verb tenses and much more! What do you need? Let's practice! 📘"],
+            
+            [['verb to be', 'verbo to be'], "📘 **Verb To Be (Ser/Estar):**\n• **Present:** I am, you are, he/she/it is, we are, they are\n• **Past:** I was, you were, he/she/it was, we were, they were\n• **Future:** I will be, you will be, etc.\n\nVamos praticar?"],
+            
+            // Sobre o grupo
+            [['rataiada', 'grupo', 'hub da rataiada'], "A Rataiada é o grupo mais irado da escola! 😎 Somos especialistas em tecnologia, jogos e todas as matérias! Estudamos juntos e nos ajudamos sempre! 💪"],
+            
+            [['escola', 'roldão', 'roldao', 'roldão lopes de barros'], "A Roldão Lopes de Barros é nossa escola! 🏫 Este hub foi feito especialmente para nossa galera se divertir e estudar todas as matérias! Somos os melhores alunos! 📚"],
+             
+            // Estudos
+            [['prova', 'teste', 'avaliação', 'avaliacao', 'estudar'], "Preparação para provas é minha especialidade! 📋 Posso te ajudar a:\n• **Revisar conteúdos**\n• **Fazer resumos**\n• **Resolver exercícios**\n\nVamos arrasar nessa prova! 💪📚"],
+            
+            [['difícil', 'dificil', 'não consigo', 'nao consigo', 'ajuda'], "Calma! 💪 A Rataiada nunca desiste! Vamos quebrar esse conteúdo em partes menores e resolver juntos! Me diga qual matéria está difícil que eu explico de um jeito fácil! 🧠✨"],
+            
+            [['o que você sabe', 'o que voce sabe', 'você sabe o que', 'voce sabe o que'], "Sou o professor mais completo da Rataiada! 🤖📚 Domino:\n• **Matemática**\n• **Português**\n• **História**\n• **Geografia**\n• **Ciências**\n• **Inglês**\n• **Tecnologia**\n\nSou praticamente uma enciclopédia! 🧠"],
+            
+            // Tecnologia
+            [['tecnologia', 'programação', 'programacao', 'computador'], "💻 **Tecnologia:**\nPosso te ajudar com:\n• Conceitos básicos de programação\n• Como funciona a internet\n• Dicas de estudo online\n• Ferramentas úteis para estudantes\n\nO que você quer saber?"],
+        ]);
+
+        // Sistema de aprendizado por contexto
+        let userContext = {
+            lastSubject: '',
+            difficultyLevel: 'iniciante',
+            preferredLanguage: 'português'
+        };
+
+        // Dados de previsão do tempo (simulados para cidades brasileiras)
+        const weatherData = {
+            'são paulo': { temp: 22, condition: 'Parcialmente nublado', humidity: 65, wind: 12 },
+            'sao paulo': { temp: 22, condition: 'Parcialmente nublado', humidity: 65, wind: 12 },
+            'rio de janeiro': { temp: 28, condition: 'Ensolarado', humidity: 70, wind: 15 },
+            'belo horizonte': { temp: 24, condition: 'Parcialmente nublado', humidity: 60, wind: 10 },
+            'brasília': { temp: 26, condition: 'Ensolarado', humidity: 55, wind: 8 },
+            'salvador': { temp: 30, condition: 'Ensolarado', humidity: 75, wind: 20 },
+            'fortaleza': { temp: 29, condition: 'Parcialmente nublado', humidity: 72, wind: 18 },
+            'curitiba': { temp: 18, condition: 'Nublado', humidity: 80, wind: 14 },
+            'porto alegre': { temp: 20, condition: 'Chuvoso', humidity: 85, wind: 16 },
+            'recife': { temp: 29, condition: 'Ensolarado', humidity: 74, wind: 17 },
+            'manaus': { temp: 32, condition: 'Chuvoso', humidity: 82, wind: 9 }
+        };
+
+        function getGPTResponse(message) {
+            const lowerMessage = message.toLowerCase().trim();
+            
+            // Atualizar contexto do usuário
+            updateUserContext(lowerMessage);
+
+            // 1. Verificar se é pergunta sobre clima
+            const weatherResponse = getWeatherResponse(lowerMessage);
+            if (weatherResponse) {
+                return weatherResponse;
+            }
+
+            // 2. Tenta resolver matemática primeiro
+            const mathResult = solveMath(message);
+            if (mathResult) {
+                return mathResult;
+            }
+
+            // 3. Procura correspondência exata primeiro
+            for (let [keys, response] of gptKnowledge.entries()) {
+                for (let key of keys) {
+                    // Busca por correspondência exata
+                    if (lowerMessage === key || 
+                        lowerMessage.includes(` ${key} `) || 
+                        lowerMessage.startsWith(`${key} `) || 
+                        lowerMessage.endsWith(` ${key}`)) {
+                        
+                        if (Array.isArray(response)) {
+                            return personalizeResponse(response[Math.floor(Math.random() * response.length)]);
+                        }
+                        return personalizeResponse(response);
+                    }
+                }
+            }
+
+            // 4. Procura correspondência parcial
+            for (let [keys, response] of gptKnowledge.entries()) {
+                for (let key of keys) {
+                    if (lowerMessage.includes(key)) {
+                        if (Array.isArray(response)) {
+                            return personalizeResponse(response[Math.floor(Math.random() * response.length)]);
+                        }
+                        return personalizeResponse(response);
+                    }
+                }
+            }
+
+            // 5. Resposta inteligente baseada no contexto
+            const contextualResponse = getContextualResponse(lowerMessage);
+            if (contextualResponse) {
+                return contextualResponse;
+            }
+
+            // 6. Resposta padrão melhorada
+            return personalizeResponse(`Não entendi muito bem... 🤔 
+Tente perguntar de outra forma ou adicione uma API Key da OpenAI para respostas mais avançadas!
+
+💡 Sou especialista em: 
+• Matemática (equações, frações, porcentagem)
+• História (Brasil Colônia, guerras mundiais)
+• Geografia (relevo, clima, países)
+• Ciências (fotossíntese, sistema solar)
+• Português (gramática, redação)
+• Inglês (verb to be, vocabulário)
+• Previsão do tempo (para cidades brasileiras)
+
+Ou você pode me perguntar sobre: "Como resolver equações?" ou "Qual o clima em São Paulo?"`);
+        }
+
+        function getWeatherResponse(message) {
+            // Verificar se é pergunta sobre clima
+            const weatherKeywords = ['clima', 'tempo', 'temperatura', 'previsão', 'previsao'];
+            const hasWeatherKeyword = weatherKeywords.some(keyword => message.includes(keyword));
+            
+            if (!hasWeatherKeyword) return null;
+
+            // Extrair nome da cidade
+            let city = '';
+            const cities = Object.keys(weatherData);
+            
+            for (const cityName of cities) {
+                if (message.includes(cityName)) {
+                    city = cityName;
+                    break;
+                }
+            }
+
+            // Se não encontrou cidade específica, usar São Paulo como padrão
+            if (!city) {
+                city = 'são paulo';
+            }
+
+            const weather = weatherData[city];
+            if (!weather) return null;
+
+            // Gerar resposta formatada com HTML
+            const cityDisplay = city.charAt(0).toUpperCase() + city.slice(1);
+            const emoji = getWeatherEmoji(weather.condition);
+            
+            return `🌤️ **Previsão do Tempo para ${cityDisplay}**\n\n` +
+                   `<div class="weather-info">` +
+                   `<div class="weather-city">📍 ${cityDisplay}</div>` +
+                   `<div class="weather-temp">${weather.temp}°C ${emoji}</div>` +
+                   `<div><strong>Condição:</strong> ${weather.condition}</div>` +
+                   `<div class="weather-details">` +
+                   `<div class="weather-detail">💧 <strong>Umidade:</strong> ${weather.humidity}%</div>` +
+                   `<div class="weather-detail">💨 <strong>Vento:</strong> ${weather.wind} km/h</div>` +
+                   `</div>` +
+                   `<div class="weather-tip">💡 ${getWeatherTip(weather.condition, weather.temp)}</div>` +
+                   `</div>`;
+        }
+
+        function getWeatherEmoji(condition) {
+            const emojis = {
+                'Ensolarado': '☀️',
+                'Parcialmente nublado': '⛅',
+                'Nublado': '☁️',
+                'Chuvoso': '🌧️',
+                'Tempestade': '⛈️',
+                'Neve': '❄️'
+            };
+            return emojis[condition] || '🌤️';
+        }
+
+        function getWeatherTip(condition, temp) {
+            if (temp > 30) return "Está bem quente! Beba bastante água e use protetor solar!";
+            if (temp < 15) return "Está frio! Vista-se adequadamente para se manter aquecido!";
+            if (condition.includes('Chuvoso')) return "Não esqueça o guarda-chuva ao sair de casa!";
+            if (condition.includes('Ensolarado')) return "Perfeito para atividades ao ar livre!";
+            return "Ótimas condições para estudar e se divertir!";
+        }
+
+        function updateUserContext(message) {
+            // Detectar matéria baseada nas palavras-chave
+            const subjects = {
+                'matemática': ['matemática', 'conta', 'cálculo', 'equação', 'fração', 'porcentagem'],
+                'história': ['história', 'guerra', 'colônia', 'descobrimento'],
+                'geografia': ['geografia', 'relevo', 'clima', 'país'],
+                'ciências': ['ciência', 'biologia', 'física', 'química', 'fotossíntese'],
+                'português': ['português', 'gramática', 'redação', 'sujeito'],
+                'inglês': ['inglês', 'english', 'verb to be']
+            };
+
+            for (const [subject, keywords] of Object.entries(subjects)) {
+                if (keywords.some(keyword => message.includes(keyword))) {
+                    userContext.lastSubject = subject;
+                    break;
+                }
+            }
+
+            // Detectar nível de dificuldade
+            if (message.includes('fácil') || message.includes('básico') || message.includes('iniciante')) {
+                userContext.difficultyLevel = 'iniciante';
+            } else if (message.includes('difícil') || message.includes('avançado') || message.includes('complexo')) {
+                userContext.difficultyLevel = 'avançado';
+            }
+
+            // Detectar idioma preferido
+            if (message.includes('english') || message.includes('inglês')) {
+                userContext.preferredLanguage = 'inglês';
+            }
+        }
+
+        function personalizeResponse(response) {
+            // Personalizar resposta baseada no contexto
+            let personalized = response;
+            
+            if (userContext.lastSubject) {
+                personalized = personalized.replace('Vamos aprender', `Vamos aprender ${userContext.lastSubject}`);
+            }
+            
+            if (userContext.difficultyLevel === 'iniciante') {
+                personalized = personalized + '\n\n💡 **Dica para iniciantes:** Vamos começar devagar e explicar passo a passo!';
+            } else if (userContext.difficultyLevel === 'avançado') {
+                personalized = personalized + '\n\n🚀 **Modo avançado ativado!** Vamos aprofundar no assunto!';
+            }
+            
+            return personalized;
+        }
+
+        function getContextualResponse(message) {
+            // Respostas contextuais inteligentes
+            if (message.includes('como') && message.includes('funciona')) {
+                return `Ótima pergunta sobre como algo funciona! 🔧
+Para te dar a melhor explicação, me diga sobre o que você quer saber:
+• Um conceito científico?
+• Uma ferramenta tecnológica?
+• Um processo histórico?
+
+Quero te explicar de forma clara e prática! 💡`;
+            }
+            
+            if (message.includes('qual a diferença entre')) {
+                return `Excelente pergunta sobre diferenças! ⚖️
+Para comparar conceitos, me diga quais são os dois termos que você quer comparar.
+
+Por exemplo: "Qual a diferença entre mitose e meiose?" ou "Qual a diferença entre sujeito e predicado?"
+
+Vamos analisar juntos! 🔍`;
+            }
+            
+            if (message.includes('por que') || message.includes('porque') || message.includes('porquê')) {
+                return `Ótima pergunta de "por quê"! 🤔
+Essas são as melhores perguntas para entender profundamente um assunto.
+
+Me conte qual fenômeno ou situação você quer entender melhor, e vou explicar as causas e razões! 🌟`;
+            }
+            
+            return null;
+        }
+
+        function solveMath(expression) {
+            try {
+                // Remove espaços e substitui operadores em português
+                let expr = expression.toLowerCase()
+                    .replace(/\s+/g, '')
+                    .replace(/x/g, '*')
+                    .replace(/÷/g, '/')
+                    .replace(/,/g, '.')
+                    .replace(/vezes/g, '*')
+                    .replace(/mais/g, '+')
+                    .replace(/menos/g, '-')
+                    .replace(/dividido por/g, '/');
+
+                // Verifica se é uma expressão matemática simples
+                if (!/^[\d+\-*/().]+$/.test(expr)) return null;
+
+                // Calcula usando eval (cuidado: só para expressões seguras)
+                const result = eval(expr);
+                
+                if (!isNaN(result) && isFinite(result)) {
+                    return `🧮 **Resultado:** ${expression} = **${result}**\n\n💡 **Explicação:** ${getMathExplanation(expression, result)}\n\nQuer que eu explique mais detalhadamente? 📚`;
+                }
+            } catch (error) {
+                // Se der erro, não é uma expressão matemática válida
+            }
+            return null;
+        }
+
+        function getMathExplanation(expression, result) {
+            if (expression.includes('+')) {
+                return "Esta é uma operação de adição, onde somamos valores para obter um total.";
+            } else if (expression.includes('-')) {
+                return "Esta é uma operação de subtração, onde removemos um valor de outro.";
+            } else if (expression.includes('*')) {
+                return "Esta é uma operação de multiplicação, ideal para calcular repetições ou áreas.";
+            } else if (expression.includes('/')) {
+                return "Esta é uma operação de divisão, usada para distribuir ou repartir quantidades.";
+            } else {
+                return "Operação matemática resolvida com sucesso!";
+            }
+        }
+        
+        // =======================================================
+        // 🌟 INICIALIZAÇÃO E PARTÍCULAS
+        // =======================================================
+        
+        function initParticles() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: {
+                            value: 80,
+                            density: {
+                                enable: true,
+                                value_area: 800
+                            }
+                        },
+                        color: {
+                            value: document.body.classList.contains('light-theme') ? '#4a6ee0' : '#ffffff'
+                        },
+                        shape: {
+                            type: 'circle',
+                            stroke: {
+                                width: 0,
+                                color: '#000000'
+                            }
+                        },
+                        opacity: {
+                            value: 0.5,
+                            random: true,
+                            anim: {
+                                enable: true,
+                                speed: 1,
+                                opacity_min: 0.1,
+                                sync: false
+                            }
+                        },
+                        size: {
+                            value: 3,
+                            random: true,
+                            anim: {
+                                enable: true,
+                                speed: 2,
+                                size_min: 0.1,
+                                sync: false
+                            }
+                        },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: document.body.classList.contains('light-theme') ? '#4a6ee0' : '#ffffff',
+                            opacity: 0.4,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: 'none',
+                            random: true,
+                            straight: false,
+                            out_mode: 'out',
+                            bounce: false,
+                            attract: {
+                                enable: false,
+                                rotateX: 600,
+                                rotateY: 1200
+                            }
+                        }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: {
+                            onhover: {
+                                enable: true,
+                                mode: 'grab'
+                            },
+                            onclick: {
+                                enable: true,
+                                mode: 'push'
+                            },
+                            resize: true
+                        },
+                        modes: {
+                            grab: {
+                                distance: 140,
+                                line_linked: {
+                                    opacity: 1
+                                }
+                            },
+                            push: {
+                                particles_nb: 4
+                            }
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+        }
+        
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCustomGames();
+            renderGames();
+            initTheme();
+            initFilters();
+            initParticles();
+            
+            // Iniciar sistema de notificações
+            initRataiadaNotifications();
+            
+            // Adicionar auto-expansão da textarea
+            const gptInput = document.getElementById('gptInput');
+            gptInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+            
+            // Adicionar eventos para as abas do admin
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchTab(tabName);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
